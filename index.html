@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TRAINING HQ">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>TRAINING HQ</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div><div class="eyebrow">PERSONAL PERFORMANCE LOG</div><h1>TRAINING <span>HQ</span></h1></div><div class="daypill" id="todayLabel">DAY 01 / 90</div></header>
+<main>
+<section class="hero panel"><div class="eyebrow">90-DAY TRAINING BLOCK</div><div class="heroRow"><div><div class="big" id="daysLeft">90</div><div class="muted">DAYS REMAINING</div></div><div class="progressWrap"><div class="progressText"><span>PROGRAM PROGRESS</span><b id="progressPct">0%</b></div><div class="track"><i id="progressBar"></i></div><div class="muted small" id="dateRange">Start your first session to begin.</div></div></div></section>
+<nav class="tabs"><button class="tab active" data-tab="today">TODAY</button><button class="tab" data-tab="history">HISTORY</button><button class="tab" data-tab="stats">STATS</button><button class="tab" data-tab="settings">SETUP</button></nav>
+<section id="today" class="view active">
+  <div class="sectionHead"><div><div class="eyebrow">YOUR PROGRAM</div><h2>Training schedule</h2></div><span class="tag">5-DAY SPLIT</span></div>
+  <div class="week" id="week"></div>
+  <div class="sectionHead"><div><div class="eyebrow">SESSION LOGGER</div><h2 id="sessionTitle">Monday · Push</h2></div><span id="sessionStatus" class="tag">NOT LOGGED</span></div>
+  <div class="panel session">
+    <label class="fieldLabel">Session date<input type="date" id="sessionDate"></label>
+    <div id="exerciseList"></div>
+    <button class="outline full" id="addExercise">＋ ADD EXERCISE</button>
+    <div class="two">
+      <label class="fieldLabel">Cardio minutes<input type="number" min="0" max="300" id="cardio" placeholder="e.g. 30"></label>
+      <label class="fieldLabel">Cardio type<input id="cardioType" placeholder="Walk, bike..."></label>
+    </div>
+    <div class="two">
+      <label class="fieldLabel">Sleep (hours)<input type="number" min="0" max="24" step=".5" id="sleep" placeholder="e.g. 8"></label>
+      <label class="fieldLabel">Energy<input type="number" min="1" max="5" id="energy" placeholder="1–5"></label>
+    </div>
+    <label class="fieldLabel">Notes<textarea id="notes" rows="2" placeholder="How did the session feel?"></textarea></label>
+    <button class="primary full" id="saveSession">SAVE SESSION</button>
+    <p class="tiny muted">Log the work you actually completed. Rest and recovery count too.</p>
+  </div>
+</section>
+<section id="history" class="view">
+ <div class="sectionHead"><div><div class="eyebrow">YOUR TRAINING RECORD</div><h2>Session history</h2></div></div>
+ <div id="historyList" class="stack"></div>
+</section>
+<section id="stats" class="view">
+ <div class="sectionHead"><div><div class="eyebrow">CONSISTENCY & PERFORMANCE</div><h2>Your stats</h2></div></div>
+ <div class="statGrid">
+  <div class="panel stat"><b id="totalSessions">0</b><span>SESSIONS LOGGED</span></div>
+  <div class="panel stat"><b id="totalCardio">0</b><span>CARDIO MINUTES</span></div>
+  <div class="panel stat"><b id="totalSets">0</b><span>WORKING SETS</span></div>
+  <div class="panel stat"><b id="avgSleep">—</b><span>AVG SLEEP HOURS</span></div>
+ </div>
+ <div class="panel"><div class="eyebrow">PERSONAL RECORDS</div><h3>Strength milestones</h3><p class="muted small">Add a record when you achieve a new best. Use the same exercise and technique when comparing.</p>
+ <div class="two"><label class="fieldLabel">Exercise<input id="prExercise" placeholder="e.g. Bench press"></label><label class="fieldLabel">Weight<input id="prWeight" type="number" placeholder="kg or lb"></label></div>
+ <div class="two"><label class="fieldLabel">Reps<input id="prReps" type="number" placeholder="e.g. 5"></label><label class="fieldLabel">Date<input id="prDate" type="date"></label></div>
+ <button class="outline full" id="addPR">＋ ADD PERSONAL RECORD</button><div id="prList" class="stack"></div></div>
+</section>
+<section id="settings" class="view">
+ <div class="sectionHead"><div><div class="eyebrow">PERSONALISE YOUR HQ</div><h2>Program setup</h2></div></div>
+ <div class="panel">
+  <label class="fieldLabel">Program start date<input type="date" id="startDate"></label>
+  <p class="muted small">Your 90-day counter uses this date. Change it if your block starts on a different day.</p>
+  <button class="outline full" id="saveStart">SAVE START DATE</button>
+ </div>
+ <div class="panel"><div class="eyebrow">DATA CONTROL</div><h3>Back up your training log</h3><p class="muted small">Your records are saved in this browser on this device. Export a backup regularly, especially before clearing browser data.</p>
+ <button class="outline full" id="exportData">EXPORT BACKUP (.JSON)</button>
+ <label class="outline full importLabel">IMPORT BACKUP<input type="file" id="importData" accept=".json,application/json" hidden></label>
+ <button class="danger full" id="clearData">CLEAR ALL APP DATA</button></div>
+ <p class="tiny muted">TRAINING HQ · Private local log · No account required</p>
+</section>
+</main>
+<footer>BUILT FOR CONSISTENCY <span>●</span> TRAINING HQ</footer>
+<script src="app.js"></script>
+</body></html>
